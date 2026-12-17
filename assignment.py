@@ -26,10 +26,12 @@ def IsFull():
 # Exercise 2
 def Traverse():
     # Write your code here
+    Result = []
     Current = FirstNode
     while Current != -1:
-        print(LinkedList[Current][0])
+        Result.append(LinkedList[Current][0])
         Current = LinkedList[Current][1]
+    return Result
 
 
 # Exercise 3
