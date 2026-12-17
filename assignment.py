@@ -6,43 +6,82 @@ LinkedList = []
 FirstNode = -1
 FirstEmpty = 0
 # Write code here to fill LinkedList with 6 nodes (see README)
+for i in range(6):
+    if i == 5:
+        LinkedList.append([-1, -1])
+    else:
+        LinkedList.append([-1, i + 1])
 
 
 def IsEmpty():
     # Write your code here
-    pass
+    return FirstNode == -1
 
 
 def IsFull():
     # Write your code here
-    pass
+    return FirstEmpty == -1
 
 
 # Exercise 2
 def Traverse():
     # Write your code here
-    pass
+    Current = FirstNode
+    while Current != -1:
+        print(LinkedList[Current][0])
+        Current = LinkedList[Current][1]
 
 
 # Exercise 3
 def Search(Data):
     # Write your code here
-    pass
+    Current = FirstNode
+    while Current != -1:
+        if LinkedList[Current][0] == Data:
+            return Current
+        Current = LinkedList[Current][1]
+    return -1
 
 
 def CountNodes():
     # Write your code here
-    pass
+    Count = 0
+    Current = FirstNode
+    while Current != -1:
+        Count += 1
+        Current = LinkedList[Current][1]
+    return Count
 
 
 # Exercise 4
 def InsertFront(Data):
     # Write your code here
-    pass
+    global FirstNode, FirstEmpty
+    if IsFull():
+        return False
+    NewNode = FirstEmpty
+    FirstEmpty = LinkedList[NewNode][1]
+    LinkedList[NewNode][0] = Data
+    LinkedList[NewNode][1] = FirstNode
+    FirstNode = NewNode
+    return True
 
 
 # Exercise 5
 def InsertEnd(Data):
     # Write your code here
-    pass
-
+    global FirstNode, FirstEmpty
+    if IsFull():
+        return False
+    NewNode = FirstEmpty
+    FirstEmpty = LinkedList[NewNode][1]
+    LinkedList[NewNode][0] = Data
+    LinkedList[NewNode][1] = -1
+    if IsEmpty():
+        FirstNode = NewNode
+    else:
+        Current = FirstNode
+        while LinkedList[Current][1] != -1:
+            Current = LinkedList[Current][1]
+        LinkedList[Current][1] = NewNode
+    return True
